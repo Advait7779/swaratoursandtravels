@@ -45,6 +45,17 @@ export const tours = [
   },
 ]
 
+export const reviews = [
+  { trip: 'Family getaways' },
+  { trip: 'Dev Darshan' },
+  { trip: 'Hill station trips' },
+  { trip: 'Coastal holidays' },
+  { trip: 'Fort visits' },
+  { trip: 'Corporate outings' },
+  { trip: 'Tempo Traveller hire' },
+  { trip: 'Group bus bookings' },
+]
+
 export const fleet = [
   {
     title: 'Tempo Traveller',

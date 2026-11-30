@@ -1,13 +1,13 @@
-import { StrictMode, useEffect, useRef, useState } from 'react'
+import { StrictMode, useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, BusFront, CalendarDays,
-  CarFront, MapPin, Menu, MessageCircle, Phone, Route, X, ZoomIn,
+  ArrowLeft, ArrowRight, ArrowUpRight, BusFront, CalendarDays, ChevronLeft, ChevronRight,
+  CarFront, MapPin, Menu, MessageCircle, Phone, Quote, Route, Star, X, ZoomIn,
 } from 'lucide-react'
 import '@fontsource-variable/manrope/index.css'
 import '@fontsource/instrument-serif/400.css'
 import '@fontsource/instrument-serif/400-italic.css'
-import { enquiryFor, fleet, imagePath, navigation, phone, photoCredits, photos, services, telephone, tours, whatsapp } from './data'
+import { enquiryFor, fleet, imagePath, navigation, phone, photoCredits, photos, reviews, services, telephone, tours, whatsapp } from './data'
 import './styles.css'
 
 const pathname = window.location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/')
@@ -127,6 +127,105 @@ function TourCard({ tour, href }) {
   )
 }
 
+function ReviewCard({ review }) {
+  const { trip, quote, author, rating } = review
+
+  return (
+    <li className="review-card">
+      {quote && rating ? (
+        <div className="review-rating" role="img" aria-label={rating + ' out of 5 stars'}>
+          {Array.from({ length: rating }, (_, index) => <Star key={index} size={16} fill="currentColor" aria-hidden="true" />)}
+        </div>
+      ) : <Quote className="review-quote-icon" size={24} aria-hidden="true" />}
+      {quote ? (
+        <figure>
+          <blockquote><p>{quote}</p></blockquote>
+          <figcaption>{author && <strong>{author}</strong>}<span>{trip}</span></figcaption>
+        </figure>
+      ) : (
+        <div><h3>{trip}</h3><p className="review-pending">Review pending</p></div>
+      )}
+    </li>
+  )
+}
+
+function Reviews() {
+  const trackRef = useRef(null)
+  const [edges, setEdges] = useState({ start: true, end: false })
+  const hasPlaceholders = reviews.some(({ quote }) => !quote)
+
+  const updateEdges = useCallback(() => {
+    const track = trackRef.current
+    const start = track.scrollLeft < 2
+    const end = track.scrollWidth - track.clientWidth - track.scrollLeft < 2
+    setEdges((previous) => previous.start === start && previous.end === end ? previous : { start, end })
+  }, [])
+
+  useEffect(() => {
+    const observer = new ResizeObserver(updateEdges)
+    observer.observe(trackRef.current)
+    updateEdges()
+    return () => observer.disconnect()
+  }, [updateEdges])
+
+  function move(direction) {
+    const track = trackRef.current
+    const [first, next] = track.children
+    if (!next) return
+    const step = next.offsetLeft - first.offsetLeft
+    const current = Math.round(track.scrollLeft / step)
+    track.scrollTo({ left: (current + direction) * step })
+  }
+
+  function handleKeyDown(event) {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    event.preventDefault()
+    move(event.key === 'ArrowLeft' ? -1 : 1)
+  }
+
+  return (
+    <section className="section reviews-section" aria-labelledby="reviews-title">
+      <div className="shell">
+        <div className="reviews-heading">
+          <h2 id="reviews-title">Customer reviews</h2>
+          {hasPlaceholders && <p>Preview only. Customer reviews are pending.</p>}
+        </div>
+        <div className="reviews-carousel">
+          <button type="button" className="review-arrow" aria-label="Previous reviews"
+            aria-controls="review-track" aria-disabled={edges.start}
+            onClick={() => { if (!edges.start) move(-1) }}>
+            <ChevronLeft size={21} aria-hidden="true" />
+          </button>
+          <ul id="review-track" className="review-track" ref={trackRef} tabIndex={0}
+            aria-label="Review cards" onScroll={updateEdges} onKeyDown={handleKeyDown}>
+            {reviews.map((review, index) => <ReviewCard key={index} review={review} />)}
+          </ul>
+          <button type="button" className="review-arrow" aria-label="Next reviews"
+            aria-controls="review-track" aria-disabled={edges.end}
+            onClick={() => { if (!edges.end) move(1) }}>
+            <ChevronRight size={21} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function QuotePanel() {
+  return (
+    <section className="quote-section" aria-labelledby="quote-title">
+      <div className="shell quote-content">
+        <h2 id="quote-title">Need a custom travel plan?</h2>
+        <p>Share your route, dates and group size. We’ll help you choose a vehicle and provide a quote.</p>
+        <div className="quote-actions flex flex-wrap justify-center">
+          <a className="button button-primary" href={enquiryFor('Custom trip')}>Get a quote <ArrowUpRight size={18} aria-hidden="true" /></a>
+          <a className="button quote-call" href={telephone}><Phone size={17} aria-hidden="true" /> Call {phone}</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Home() {
   return (
     <>
@@ -193,6 +292,9 @@ function Home() {
           </li>
         </ol>
       </section>
+
+      <Reviews />
+      <QuotePanel />
     </>
   )
 }

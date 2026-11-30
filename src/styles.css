@@ -189,11 +189,79 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
 .form-fields textarea { resize: vertical; }
 .form-note { color: var(--muted); margin-top: 10px; font-size: 12px; }
 
+.reviews-section {
+  padding-block: clamp(40px, 6vw, 86px);
+  color: var(--page);
+  background-color: var(--ink);
+  background-image: linear-gradient(105deg, #132829f5 5%, #182e2ee8 62%, #182e2ed9), url('/images/traveller-side.webp');
+  background-size: cover;
+  background-position: center 49%;
+}
+.reviews-heading { margin: 0 62px 25px; }
+.reviews-heading p { margin-top: 11px; color: #d2ddd6; font-size: 14px; line-height: 1.55; }
+.reviews-carousel { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 18px; }
+.review-track {
+  --review-gap: 16px;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--review-gap) - var(--review-gap)) / 3);
+  gap: var(--review-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+.review-track::-webkit-scrollbar { display: none; }
+.review-track:focus-visible, .review-arrow:focus-visible { outline-color: var(--accent); }
+.review-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 207px;
+  padding: clamp(18px, 2.6vw, 32px);
+  scroll-snap-align: start;
+  background: #102526df;
+  border: 1px solid #c9ddd830;
+  border-radius: 9px;
+}
+.review-quote-icon, .review-rating { color: var(--accent); }
+.review-rating { display: flex; gap: 4px; }
+.review-card h3 { font-family: var(--serif); font-size: clamp(29px, 3.2vw, 38px); line-height: 1; }
+.review-pending { margin-top: 8px; color: #c8d6cf; font-size: 13px; }
+.review-card figure { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+.review-card blockquote { font-size: 15px; line-height: 1.6; }
+.review-card figcaption { display: flex; flex-direction: column; color: #c8d6cf; font-size: 13px; }
+.review-card figcaption strong { color: var(--page); }
+.review-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #e6f3ed55;
+  border-radius: 50%;
+  color: var(--page);
+  background: #182d2d;
+  transition: background .22s var(--ease), border-color .22s var(--ease), color .22s var(--ease);
+}
+.review-arrow:hover:not([aria-disabled="true"]) { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+.review-arrow[aria-disabled="true"] { opacity: .5; cursor: default; }
+
+.quote-section { background: #fdfbf5; padding-block: clamp(44px, 6vw, 84px); text-align: center; }
+.quote-content p { max-width: 54ch; color: var(--muted); font-size: 15px; line-height: 1.65; margin: 14px auto 23px; }
+.quote-actions { gap: 12px; }
+.quote-call { border: 1px solid #d4d7cb; background: var(--page); color: var(--ink); }
+.quote-call:hover { background: #e9ece2; transform: translateY(-2px); }
+.quote-call svg { color: var(--rust); }
+
 .site-footer {
   margin-top: clamp(55px, 7vw, 98px);
   background: var(--ink);
   color: var(--page);
 }
+main:has(.quote-section) + .site-footer { margin-top: 0; }
 .footer-main {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 1.13fr;
@@ -241,6 +309,8 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
 .whatsapp-symbol svg + svg { stroke-width: 2.65; }
 
 @media (max-width: 1020px) {
+  .review-track { grid-auto-columns: calc((100% - var(--review-gap)) / 2); }
+
   .header-inner { gap: 18px; }
   .main-nav { gap: clamp(15px, 2vw, 24px); }
   .footer-main { grid-template-columns: 1fr 1fr; }
@@ -280,6 +350,12 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
   .fleet-teaser-image { min-height: 0; aspect-ratio: 1.65; }
 }
 @media (max-width: 639px) {
+  .reviews-heading { margin: 0 0 19px; }
+  .reviews-carousel { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 8px; }
+  .review-arrow { width: 36px; height: 44px; border-radius: 18px; }
+  .review-track { grid-auto-columns: 100%; }
+  .review-card { min-height: 173px; }
+
   .footer-identity, .footer-contact { grid-column: 1 / -1; }
   .booking-steps li { padding: 16px 0; }
   .booking-steps li + li { border-left: 0; border-top: 1px solid var(--line); }
