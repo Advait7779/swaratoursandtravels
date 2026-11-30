@@ -6,6 +6,7 @@ export const navigation = [
   { label: 'Home', href: '/' },
   { label: 'Tours', href: '/tours/' },
   { label: 'Our Fleet', href: '/fleet/' },
+  { label: 'About Us', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ]
 

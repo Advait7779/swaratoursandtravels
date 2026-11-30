@@ -61,7 +61,23 @@ function Footer() {
         <div className="footer-main">
           <div className="footer-identity">
             <h2>Swara Tours &amp; Travels</h2>
-            <p>Private tours, vehicle hire and group transport.</p>
+            <p>Private road trips, sightseeing and vehicle bookings for families, friends and corporate groups.</p>
+          </div>
+          <div className="footer-services">
+            <h3>Tour bookings</h3>
+            <ul>
+              {tours.map(({ id, category }) => (
+                <li key={id}><a href={'/tours/?type=' + id}>{category}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div className="footer-services">
+            <h3>Vehicle hire</h3>
+            <ul>
+              {['Tempo Traveller', 'Group bus booking', 'Car rental'].map((service) => (
+                <li key={service}><a href={enquiryFor(service)}>{service}</a></li>
+              ))}
+            </ul>
           </div>
           <div className="footer-contact">
             <h3>Booking enquiries</h3>
@@ -72,12 +88,13 @@ function Footer() {
                 <a href={whatsapp}><MessageCircle size={16} aria-hidden="true" /> WhatsApp <ArrowUpRight size={14} aria-hidden="true" /></a>
               </div>
             </address>
+            <a className="footer-enquiry" href="/contact/">Request a quote <ArrowUpRight size={14} aria-hidden="true" /></a>
           </div>
         </div>
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Swara Tours &amp; Travels</p>
           <div className="footer-links">
-            <a href="/#about-us">About us</a>
+            <a href="/about/">About us</a>
             <a href="/tours/#photo-credits">Destination photo credits</a>
           </div>
         </div>
@@ -142,14 +159,6 @@ function Home() {
         </div>
         <div className="tour-grid grid sm:grid-cols-2 lg:grid-cols-3">
           {tours.slice(0, 3).map((tour) => <TourCard key={tour.id} tour={tour} href={'/tours/?type=' + tour.id} />)}
-        </div>
-      </section>
-
-      <section id="about-us" className="shell section about-section" aria-labelledby="about-title">
-        <h2 id="about-title">About us</h2>
-        <div className="about-copy">
-          <p>Swara Tours &amp; Travels arranges private road trips for families, friends and corporate groups. Our tours include Dev Darshan in Tuljapur, historic fort visits in Raigad and holidays along the Konkan coast.</p>
-          <p>Have a different route in mind? We can help with custom trips, sightseeing and hotel bookings.</p>
         </div>
       </section>
 
@@ -320,6 +329,47 @@ function Fleet() {
   )
 }
 
+function About() {
+  return (
+    <div className="shell inner-page">
+      <PageIntro title="About us">Get to know Swara Tours &amp; Travels and the trips we can arrange for your group.</PageIntro>
+      <section className="about-story" aria-labelledby="about-story-title">
+        <div className="about-story-copy">
+          <h2 id="about-story-title">Travel with Swara</h2>
+          <p>We arrange private road trips for families, friends and corporate groups. Our tours include Dev Darshan in Tuljapur, visits to historic forts like Raigad and holidays along the Konkan coast.</p>
+          <p>Have a different route in mind? Tell us where you’d like to go and when. We can help with custom trips, sightseeing and hotel bookings.</p>
+        </div>
+        <div className="about-story-image">
+          <Photo name="traveller-road" alt="Swara’s white Tempo Traveller on a tree-lined road" eager />
+        </div>
+      </section>
+      <section className="section about-services" aria-labelledby="about-services-title">
+        <div className="section-heading"><h2 id="about-services-title">What we can arrange</h2></div>
+        <ul className="booking-steps grid sm:grid-cols-3">
+          <li>
+            <MapPin size={22} aria-hidden="true" />
+            <h3>Tours and sightseeing</h3>
+            <p>Plan a temple visit, a hill-station getaway or a trip to the coast.</p>
+            <a className="text-link" href="/tours/">Explore tours <ArrowUpRight size={16} /></a>
+          </li>
+          <li>
+            <BusFront size={22} aria-hidden="true" />
+            <h3>Private and group transport</h3>
+            <p>Ask about car rentals, Tempo Travellers and group buses, with AC and non-AC options.</p>
+            <a className="text-link" href="/fleet/">View our fleet <ArrowUpRight size={16} /></a>
+          </li>
+          <li>
+            <Route size={22} aria-hidden="true" />
+            <h3>Custom trips</h3>
+            <p>Share your route, dates and group size so we can discuss your plans and provide a quote.</p>
+            <a className="text-link" href={enquiryFor('Custom trip')}>Plan a trip <ArrowUpRight size={16} /></a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  )
+}
+
 function ContactForm() {
   const selectedTrip = new URLSearchParams(window.location.search).get('trip')
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata' }).format(new Date())
@@ -388,19 +438,34 @@ function Contact() {
   )
 }
 
-const pages = { '/': Home, '/tours/': Tours, '/fleet/': Fleet, '/contact/': Contact }
+function QuickContact() {
+  return (
+    <>
+      <a className="quick-contact quick-call" href={telephone} aria-label={'Call Swara at ' + phone} title="Call Swara">
+        <Phone size={23} aria-hidden="true" />
+      </a>
+      <a className="quick-contact quick-whatsapp" href={whatsapp} aria-label="Chat with Swara on WhatsApp" title="Chat on WhatsApp">
+        <span className="whatsapp-symbol" aria-hidden="true">
+          <MessageCircle size={28} />
+          <Phone size={13} />
+        </span>
+      </a>
+    </>
+  )
+}
+
+const pages = { '/': Home, '/tours/': Tours, '/fleet/': Fleet, '/about/': About, '/contact/': Contact }
 const CurrentPage = pages[pathname] || Home
 
 function App() {
   useEffect(() => {
     const hash = window.location.hash
     if (hash === '#main') document.getElementById('main').focus()
-    if (hash === '#photo-credits' || hash === '#about-us') {
-      document.getElementById(hash.slice(1))?.scrollIntoView()
-    }
+    if (hash === '#photo-credits') document.getElementById('photo-credits')?.scrollIntoView()
+    if (hash === '#about-us' && pathname === '/') window.location.replace('/about/')
   }, [])
 
-  return <><Header /><main id="main" tabIndex={-1}><CurrentPage /></main><Footer /></>
+  return <><Header /><main id="main" tabIndex={-1}><CurrentPage /></main><Footer /><QuickContact /></>
 }
 
 createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>)
