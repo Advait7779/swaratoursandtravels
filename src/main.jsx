@@ -57,12 +57,30 @@ function Header() {
 function Footer() {
   return (
     <footer className="site-footer">
-      <div className="shell footer-inner flex flex-wrap items-center justify-between">
-        <Brand />
-        <nav className="footer-nav flex flex-wrap" aria-label="Footer navigation">
-          {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
-        </nav>
-        <a className="footer-call inline-flex items-center gap-2" href={telephone}><Phone size={16} /> {phone}</a>
+      <div className="shell">
+        <div className="footer-main">
+          <div className="footer-identity">
+            <h2>Swara Tours &amp; Travels</h2>
+            <p>Private tours, vehicle hire and group transport.</p>
+          </div>
+          <div className="footer-contact">
+            <h3>Booking enquiries</h3>
+            <address>
+              <p>Ashish Pansare</p>
+              <div className="footer-contact-links">
+                <a href={telephone}><Phone size={16} aria-hidden="true" /> {phone}</a>
+                <a href={whatsapp}><MessageCircle size={16} aria-hidden="true" /> WhatsApp <ArrowUpRight size={14} aria-hidden="true" /></a>
+              </div>
+            </address>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} Swara Tours &amp; Travels</p>
+          <div className="footer-links">
+            <a href="/#about-us">About us</a>
+            <a href="/tours/#photo-credits">Destination photo credits</a>
+          </div>
+        </div>
       </div>
     </footer>
   )
@@ -127,6 +145,14 @@ function Home() {
         </div>
       </section>
 
+      <section id="about-us" className="shell section about-section" aria-labelledby="about-title">
+        <h2 id="about-title">About us</h2>
+        <div className="about-copy">
+          <p>Swara Tours &amp; Travels arranges private road trips for families, friends and corporate groups. Our tours include Dev Darshan in Tuljapur, historic fort visits in Raigad and holidays along the Konkan coast.</p>
+          <p>Have a different route in mind? We can help with custom trips, sightseeing and hotel bookings.</p>
+        </div>
+      </section>
+
       <section className="shell section fleet-teaser">
         <div className="fleet-teaser-image"><Photo name="traveller-side" alt="A white Swara Tempo Traveller" /></div>
         <div className="fleet-teaser-copy">
@@ -135,7 +161,29 @@ function Home() {
           <a href="/fleet/" className="button button-primary">See our fleet <ArrowUpRight size={18} /></a>
         </div>
       </section>
-      <p className="shell photo-credits"><a href="/tours/#photo-credits">Destination photo credits</a></p>
+      <section className="shell section trip-planning" aria-labelledby="trip-planning-title">
+        <div className="section-heading">
+          <h2 id="trip-planning-title">How to book</h2>
+          <a href="/contact/" className="text-link">Send an enquiry <ArrowUpRight size={17} /></a>
+        </div>
+        <ol className="booking-steps grid sm:grid-cols-3">
+          <li>
+            <Route size={22} aria-hidden="true" />
+            <h3>Share your route</h3>
+            <p>Tell us your pickup point, destination and any stops you’d like to make.</p>
+          </li>
+          <li>
+            <CalendarDays size={22} aria-hidden="true" />
+            <h3>Add dates and group size</h3>
+            <p>Include your travel and return dates, number of travellers and any vehicle preference.</p>
+          </li>
+          <li>
+            <MessageCircle size={22} aria-hidden="true" />
+            <h3>Ask for a quote</h3>
+            <p>Send your enquiry on WhatsApp or call Ashish to discuss availability and pricing.</p>
+          </li>
+        </ol>
+      </section>
     </>
   )
 }
@@ -347,7 +395,9 @@ function App() {
   useEffect(() => {
     const hash = window.location.hash
     if (hash === '#main') document.getElementById('main').focus()
-    if (hash === '#photo-credits') document.getElementById('photo-credits')?.scrollIntoView()
+    if (hash === '#photo-credits' || hash === '#about-us') {
+      document.getElementById(hash.slice(1))?.scrollIntoView()
+    }
   }, [])
 
   return <><Header /><main id="main" tabIndex={-1}><CurrentPage /></main><Footer /></>
