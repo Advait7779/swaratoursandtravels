@@ -1,6 +1,6 @@
 import { ArrowUpRight, Phone, ShieldCheck } from 'lucide-react'
 import { PageIntro, Photo, QuotePanel, SectionHeading } from '../components/Shared'
-import { aboutValues, contactPerson, phone, serviceRegion, telephone } from '../data'
+import { aboutValues, contactPerson, phone, secondaryPhone, secondaryTelephone, serviceRegion, telephone } from '../data'
 
 export default function About() {
   return (
@@ -19,8 +19,8 @@ export default function About() {
               Led by {contactPerson} ({serviceRegion}), Swara Tours &amp; Travels arranges all types of road travel
               bookings—corporate bookings, group bookings, and private tour bookings. From 12 Jyotirlinga Tour, Sade
               Teen Shaktipeeth Yatra, Rajasthan Tour, Lonavala, Mumbai Darshan, and Ashtavinayak to Ujjain MP Darshan,
-              Girnar Gujarat, Tirupati Balaji, Kerala Munnar, Goa, and Raigad Fort, every journey is personally
-              coordinated.
+              Girnar Gujarat, Tirupati Balaji, Kerala Munnar, Goa Trip, Konkan Coast, and Raigad Fort, every journey is
+              personally coordinated.
             </p>
             <p>
               All types of cars and buses are available in AC and Non-AC: Kia Carens (6 / 7-seater), Innova Crysta (6+1
@@ -31,9 +31,14 @@ export default function About() {
               <a className="button button-primary" href="/contact/">
                 Contact our office <ArrowUpRight size={18} aria-hidden="true" />
               </a>
-              <a className="text-link" href={telephone}>
-                <Phone size={16} aria-hidden="true" /> {phone}
-              </a>
+              <div className="teaser-phones">
+                <a className="text-link" href={telephone}>
+                  <Phone size={16} aria-hidden="true" /> {phone}
+                </a>
+                <a className="text-link" href={secondaryTelephone}>
+                  <Phone size={16} aria-hidden="true" /> {secondaryPhone}
+                </a>
+              </div>
             </div>
           </div>
           <div className="about-story-image">

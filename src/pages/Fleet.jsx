@@ -1,7 +1,18 @@
 import { useRef, useState } from 'react'
-import { ArrowUpRight, Briefcase, Check, Eye, Info, Phone, Snowflake, Users } from 'lucide-react'
+import { ArrowUpRight, Briefcase, Check, Eye, Info, Phone, Snowflake, Users, ZoomIn } from 'lucide-react'
 import { PageIntro, Photo, PhotoLightbox, QuotePanel, SectionHeading, WhatsAppIcon } from '../components/Shared'
-import { bookingNotes, enquiryFor, fleet, fleetComparison, phone, telephone, whatsappFor } from '../data'
+import {
+  bookingNotes,
+  enquiryFor,
+  fleet,
+  fleetComparison,
+  fleetGallery,
+  phone,
+  secondaryPhone,
+  secondaryTelephone,
+  telephone,
+  whatsappFor,
+} from '../data'
 
 const initialVehicleId = new URLSearchParams(window.location.search).get('vehicle')
 
@@ -9,15 +20,29 @@ export default function Fleet() {
   const startIndex = fleet.findIndex((item) => item.id === initialVehicleId)
   const [activeIndex, setActiveIndex] = useState(startIndex >= 0 ? startIndex : 0)
   const [previewOpen, setPreviewOpen] = useState(false)
+  const [galleryFilter, setGalleryFilter] = useState('all')
+  const [galleryOpen, setGalleryOpen] = useState(false)
+  const [galleryIndex, setGalleryIndex] = useState(0)
   const previewBtnRef = useRef(null)
+  const galleryOpenerRef = useRef(null)
   const active = fleet[activeIndex]
 
+  const filteredGallery =
+    galleryFilter === 'all' ? fleetGallery : fleetGallery.filter((item) => item.category === galleryFilter)
+  const exteriorCount = fleetGallery.filter((item) => item.category === 'exterior').length
+  const interiorCount = fleetGallery.filter((item) => item.category === 'interior').length
+
   const waLink = whatsappFor(
-    `Hello Swara Tours & Travels, I would like to check availability and a quote for ${active.title} (${active.seating}).`,
+    `Hello Swara Tours & Travels, I would like availability and a quote for ${active.title} (${active.seating}).`,
   )
 
   function turnPreview(direction) {
     setActiveIndex((current) => (current + direction + fleet.length) % fleet.length)
+  }
+
+  function turnGallery(direction) {
+    if (!filteredGallery.length) return
+    setGalleryIndex((current) => (current + direction + filteredGallery.length) % filteredGallery.length)
   }
 
   return (
@@ -120,6 +145,9 @@ export default function Fleet() {
                 <a className="button button-outline button-sm" href={telephone}>
                   <Phone size={14} aria-hidden="true" /> Call: {phone}
                 </a>
+                <a className="button button-outline button-sm" href={secondaryTelephone}>
+                  <Phone size={14} aria-hidden="true" /> Call: {secondaryPhone}
+                </a>
               </div>
             </div>
           </article>
@@ -177,6 +205,77 @@ export default function Fleet() {
             ))}
           </ol>
         </section>
+
+        <section id="fleet-gallery" className="section fleet-gallery-section" aria-labelledby="fleet-gallery-title">
+          <SectionHeading
+            id="fleet-gallery-title"
+            eyebrow="Exterior & cabin showcase"
+            title="Fleet, Urbania & interior gallery"
+            href={enquiryFor('Force Urbania')}
+            linkText="Enquire for a vehicle"
+          />
+
+          <div className="filters" role="group" aria-label="Filter gallery photos">
+            <button
+              type="button"
+              aria-pressed={galleryFilter === 'all'}
+              onClick={() => {
+                setGalleryFilter('all')
+                setGalleryIndex(0)
+              }}
+            >
+              All photos ({fleetGallery.length})
+            </button>
+            <button
+              type="button"
+              aria-pressed={galleryFilter === 'exterior'}
+              onClick={() => {
+                setGalleryFilter('exterior')
+                setGalleryIndex(0)
+              }}
+            >
+              Exterior vehicles ({exteriorCount})
+            </button>
+            <button
+              type="button"
+              aria-pressed={galleryFilter === 'interior'}
+              onClick={() => {
+                setGalleryFilter('interior')
+                setGalleryIndex(0)
+              }}
+            >
+              Interiors &amp; seats ({interiorCount})
+            </button>
+          </div>
+
+          <div className="fleet-gallery-grid">
+            {filteredGallery.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                className="fleet-gallery-card"
+                onClick={(event) => {
+                  galleryOpenerRef.current = event.currentTarget
+                  setGalleryIndex(idx)
+                  setGalleryOpen(true)
+                }}
+                aria-label={'View full photo of ' + item.title}
+              >
+                <div className="fleet-gallery-media">
+                  <Photo name={item.image} alt={item.alt} />
+                  <span className="fleet-gallery-badge">{item.badge}</span>
+                  <span className="fleet-gallery-zoom" aria-hidden="true">
+                    <ZoomIn size={16} />
+                  </span>
+                </div>
+                <div className="fleet-gallery-caption">
+                  <strong>{item.title}</strong>
+                  <span>{item.subtitle}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
       </div>
 
       <PhotoLightbox
@@ -187,6 +286,16 @@ export default function Fleet() {
         onTurn={turnPreview}
         openerRef={previewBtnRef}
         label="Fleet vehicle photo preview"
+      />
+
+      <PhotoLightbox
+        items={filteredGallery}
+        activeIndex={galleryIndex}
+        open={galleryOpen}
+        onClose={() => setGalleryOpen(false)}
+        onTurn={turnGallery}
+        openerRef={galleryOpenerRef}
+        label="Fleet & interior gallery preview"
       />
 
       <QuotePanel

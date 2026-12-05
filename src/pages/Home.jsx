@@ -43,6 +43,8 @@ const heroShortcuts = [
   { href: enquiryFor('Sade Teen Shaktipeeth Yatra'), icon: 'Route', label: 'Shaktipeeth Yatra' },
   { href: enquiryFor('Rajasthan Tour'), icon: 'Compass', label: 'Rajasthan Tour' },
   { href: '/tours/?type=darshan', icon: 'Route', label: 'Ashtavinayak' },
+  { href: enquiryFor('Goa Trip'), icon: 'Compass', label: 'Goa Trip' },
+  { href: enquiryFor('Konkan Coastal Trip'), icon: 'MapPin', label: 'Konkan Coast Trip' },
   { href: '/fleet/?vehicle=traveller-20', icon: 'BusFront', label: '13–20 Seat Buses' },
   { href: '/fleet/?vehicle=bus-45', icon: 'BusFront', label: '32–49 Luxury Buses' },
   { href: '/fleet/?vehicle=crysta', icon: 'CarFront', label: 'Toyota Innova Crysta' },

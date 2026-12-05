@@ -7,6 +7,8 @@ import {
   imagePath,
   navigation,
   phone,
+  secondaryPhone,
+  secondaryTelephone,
   serviceRegion,
   telephone,
   tourCategories,
@@ -84,10 +86,18 @@ export function Header({ pathname }) {
           <a className="mobile-call" href={telephone}>
             <Phone size={15} aria-hidden="true" /> {phone}
           </a>
+          <a className="mobile-call" href={secondaryTelephone}>
+            <Phone size={15} aria-hidden="true" /> {secondaryPhone}
+          </a>
         </nav>
-        <a className="header-call" href={telephone}>
-          <Phone size={15} aria-hidden="true" /> <span>{phone}</span>
-        </a>
+        <div className="header-call-group">
+          <a className="header-call" href={telephone}>
+            <Phone size={14} aria-hidden="true" /> <span>{phone}</span>
+          </a>
+          <a className="header-call header-call-secondary" href={secondaryTelephone}>
+            <Phone size={14} aria-hidden="true" /> <span>{secondaryPhone}</span>
+          </a>
+        </div>
       </div>
     </header>
   )
@@ -138,6 +148,8 @@ export function Footer() {
                 { label: 'Innova Crysta 6+1 / 7-Seater Hire', trip: 'Innova Crysta (6+1 / 7-Seater)' },
                 { label: 'Kia Carens 6 / 7-Seater Rental in Pune', trip: 'Kia Carens' },
                 { label: 'Pune to Lonavala & Mahabaleshwar', trip: 'Lonavala & Sahyadri escapes' },
+                { label: 'Pune to Goa Trip & Beaches Tour', trip: 'Goa Trip' },
+                { label: 'Konkan Coast, Tarkarli & Ganpatipule', trip: 'Konkan Coastal Trip' },
                 { label: 'Pune to Outstation & All-India Tours', trip: 'All-India pickup & drop' },
                 { label: 'Tempo Traveller in Pimpri Chinchwad', trip: '17-Seater Bus' },
                 { label: 'Corporate & Group Bus Service', trip: 'Corporate booking' },
@@ -159,6 +171,9 @@ export function Footer() {
               <div className="footer-contact-links">
                 <a href={telephone}>
                   <Phone size={16} aria-hidden="true" /> {phone}
+                </a>
+                <a href={secondaryTelephone}>
+                  <Phone size={16} aria-hidden="true" /> {secondaryPhone}
                 </a>
                 <a href={defaultWhatsapp} target="_blank" rel="noreferrer">
                   <WhatsAppIcon size={16} /> WhatsApp <ArrowUpRight size={14} aria-hidden="true" />

@@ -1,5 +1,7 @@
 export const phone = '+91 91725 88398'
 export const telephone = 'tel:+919172588398'
+export const secondaryPhone = '+91 93070 40161'
+export const secondaryTelephone = 'tel:+919307040161'
 export const whatsappBase = 'https://wa.me/919172588398'
 export const contactPerson = 'Ashish Pansare'
 export const serviceRegion = 'Pune (MH 12) · All-India pickup & drop available'
@@ -92,7 +94,7 @@ export const travelServices = [
     summary: 'Scenic road trips to Western Ghats hills, Rajasthan palaces & deserts, Kerala tea valleys, and beaches.',
     points: [
       'Lonavala, Khandala & Mahabaleshwar',
-      'Rajasthan Tour, Kerala Munnar & Goa',
+      'Rajasthan Tour, Kerala Munnar, Goa Trip & Konkan Coast',
       'Raigad Fort & Sahyadri Gad Kille',
     ],
     href: '/tours/?type=hills',
@@ -304,18 +306,35 @@ export const tours = [
     id: 'coast',
     slug: 'goa',
     category: 'Coastal trips',
-    title: 'Goa & the Konkan',
-    description: 'Relaxed coastal holidays covering Goa beaches, scenic Konkan drives, and Ganpatipule.',
+    title: 'Goa Trip',
+    description: 'Sunlit North & South Goa holidays covering Baga, Calangute, Candolim, Palolem, Fort Aguada & Old Goa.',
     duration: 'Weekend or multi-day',
-    destinations: ['Goa', 'Konkan Coast', 'Ganpatipule'],
+    destinations: ['North Goa Beaches', 'South Goa & Palolem', 'Fort Aguada & Old Goa'],
     highlights: [
-      'Flexible departure with highway meal & coastal sightseeing stops',
-      'Clear interstate permit, toll, and parking planning upfront',
-      'Choice of SUVs, 7-seaters, Tempo Travellers, or luxury buses',
+      'Customizable North & South Goa sightseeing with cruise & fort stops',
+      'Clear interstate border permit, toll, and parking planning upfront',
+      'Choice of SUVs, 7-seaters, Tempo Travellers, Urbania, or luxury buses',
     ],
     recommendedVehicles: 'Innova Crysta / Carens / 13–49 Seat Luxury Bus',
     image: 'goa',
-    alt: 'Golden sand bay and coconut palms along the Goa and Konkan coastline',
+    alt: 'Golden sandy Goa beach cove lined with coconut palms and a historic coastal fort headland',
+  },
+  {
+    id: 'coast',
+    slug: 'konkan',
+    category: 'Coastal trips',
+    title: 'Konkan Coastal Trip',
+    description: 'Scenic Maharashtra Konkan drives covering Ganpatipule, Tarkarli, Malvan, Sindhudurg, Dapoli & Alibaug.',
+    duration: 'Weekend or multi-day',
+    destinations: ['Ganpatipule Temple', 'Tarkarli & Malvan', 'Dapoli & Alibaug'],
+    highlights: [
+      'Unhurried coastal temple darshan at Ganpatipule and scenic sea-facing routes',
+      'Tarkarli water sports, Sindhudurg Fort & Malvan beach halts on request',
+      'Clean AC/Non-AC SUVs, Tempo Travellers & 32–49 seater group buses',
+    ],
+    recommendedVehicles: 'Innova Crysta / Carens / 13–49 Seat Luxury Bus',
+    image: 'konkan',
+    alt: 'Scenic Konkan coastline cove with emerald Arabian Sea, red laterite cliffs, coconut groves, and Konkani tiled homes',
   },
   {
     id: 'forts',
@@ -642,7 +661,7 @@ export const bookingNotes = [
   'Toll charges, parking fees, interstate border permits (Goa, MP, Gujarat, Kerala, Andhra Pradesh), and monument/darshan tickets are clarified upfront.',
   'Please share exact passenger headcount and luggage details so we assign the ideal car (Kia Carens, Innova Crysta) or bus seater.',
   'Return dates, night halts, driver allowance, and custom sightseeing or temple detours are confirmed transparently before booking.',
-  'Call or WhatsApp Ashish Pansare directly to check real-time availability for weekends, festivals, and All-India tours.',
+  'Call or WhatsApp Ashish Pansare (+91 91725 88398 / +91 93070 40161) to check real-time availability for weekends, festivals, and All-India tours.',
 ]
 
 export const faqs = [
@@ -656,7 +675,7 @@ export const faqs = [
   },
   {
     question: 'Do you accept corporate, group, and custom tour bookings?',
-    answer: 'Yes—all types of bookings are accepted, including corporate bookings, group bookings, wedding & event transport, and custom family tour bookings like Lonavala, Mumbai Darshan, Ashtavinayak, 12 Jyotirlinga, Sade Teen Shaktipeeth, Rajasthan Tour, Ujjain, Girnar, Tirupati Balaji, and Kerala Munnar.',
+    answer: 'Yes—all types of bookings are accepted, including corporate bookings, group bookings, wedding & event transport, and custom family tour bookings like Lonavala, Mumbai Darshan, Ashtavinayak, 12 Jyotirlinga, Sade Teen Shaktipeeth, Rajasthan Tour, Ujjain, Girnar, Tirupati Balaji, Kerala Munnar, Goa Trip, and Konkan Coast.',
   },
   {
     question: 'How do quotes, tolls, and state permits work?',
@@ -676,6 +695,7 @@ export const services = [
   ...tours.map((tour) => tour.title),
   'Innova Crysta (6+1 / 7-Seater)',
   'Kia Carens',
+  'Force Urbania',
   '13-Seater Bus',
   '17-Seater Bus',
   '20-Seater Bus',
@@ -684,6 +704,135 @@ export const services = [
   '45-Seater Luxury Bus',
   '49-Seater Luxury Bus',
   'Custom trip',
+]
+
+export const fleetGallery = [
+  {
+    id: 'gallery-urbania-night',
+    image: 'urbania-night',
+    category: 'exterior',
+    badge: 'Force Urbania',
+    title: 'Force Urbania Exterior',
+    subtitle: 'Signature LED DRLs, roof marker lights & touring stance',
+    alt: 'Force Urbania black night exterior with illuminated LED headlamps and roof markers',
+  },
+  {
+    id: 'gallery-urbania-interior',
+    image: 'urbania-interior',
+    category: 'interior',
+    badge: 'Interior & Seats',
+    title: 'Force Urbania 2+1 Luxury Cabin',
+    subtitle: 'Diamond-quilted leather seats, wooden aisle & dual AC vents',
+    alt: 'Force Urbania luxury 2+1 diamond-quilted reclining interior seats with wooden aisle floor',
+  },
+  {
+    id: 'gallery-crysta',
+    image: 'crysta',
+    category: 'exterior',
+    badge: 'Exterior Fleet',
+    title: 'Toyota Innova Crysta',
+    subtitle: '6+1 captain seats / 7-seater executive SUV (MH 12 VF 3325)',
+    alt: 'White Toyota Innova Crysta 7-seater highway tourist SUV',
+  },
+  {
+    id: 'gallery-coach-vip-interior',
+    image: 'coach-vip-interior',
+    category: 'interior',
+    badge: 'Interior & Seats',
+    title: 'VIP Luxury Coach Cabin',
+    subtitle: 'Plush leather pushback seats, arm rests & ambient LED ceiling',
+    alt: 'Luxury tourist bus interior with dark leather reclining seats, curtains, and ambient LED ceiling',
+  },
+  {
+    id: 'gallery-traveller-road',
+    image: 'traveller-road',
+    category: 'exterior',
+    badge: 'Exterior Fleet',
+    title: 'Force Tempo Traveller',
+    subtitle: 'Front touring profile ready for highway & ghat departures (MH 12 XM 7574)',
+    alt: 'Front view of Swara white Force Tempo Traveller on highway',
+  },
+  {
+    id: 'gallery-cabin',
+    image: 'cabin',
+    category: 'interior',
+    badge: 'Interior & Seats',
+    title: '2+1 Tempo Traveller Interior',
+    subtitle: 'Clean high-back pushback seats, wide aisle & overhead AC vents',
+    alt: 'Inside Swara Force Tempo Traveller showing 2+1 pushback seats and aisle',
+  },
+  {
+    id: 'gallery-carens',
+    image: 'carens',
+    category: 'exterior',
+    badge: 'Exterior Fleet',
+    title: 'Kia Carens',
+    subtitle: 'Modern 3-row 6 / 7-seater family MUV for outstation travel',
+    alt: 'White Kia Carens 6/7-seater tourist MUV parked outdoors',
+  },
+  {
+    id: 'gallery-traveller-side',
+    image: 'traveller-side',
+    category: 'exterior',
+    badge: 'Exterior Fleet',
+    title: 'Force Traveller 13 Seater',
+    subtitle: 'Side profile — nimble wheelbase for hills, forts & family yatras',
+    alt: 'Side view of white Swara 13-seater Force Tempo Traveller',
+  },
+  {
+    id: 'gallery-cabin-blue',
+    image: 'cabin-blue',
+    category: 'interior',
+    badge: 'Interior & Seats',
+    title: 'Evening Mood-Lit Cabin',
+    subtitle: 'Cool blue LED cabin lighting with high-back leather seats',
+    alt: 'Tempo Traveller interior illuminated with evening blue ambient cabin LEDs',
+  },
+  {
+    id: 'gallery-traveller-hero',
+    image: 'traveller-hero',
+    category: 'exterior',
+    badge: 'Exterior Fleet',
+    title: 'Force Traveller 17 Seater',
+    subtitle: 'Most popular group van for Ashtavinayak, Goa & corporate tours',
+    alt: 'Swara 17-seater Force Tempo Traveller parked under trees',
+  },
+  {
+    id: 'gallery-coach-blue-seats',
+    image: 'coach-blue-seats',
+    category: 'interior',
+    badge: 'Interior & Seats',
+    title: 'AC Tourist Coach Seating',
+    subtitle: 'Two-tone blue & grey pushback recliners with safety belts',
+    alt: 'Clean blue and grey AC luxury coach interior pushback seats with blue overhead lighting',
+  },
+  {
+    id: 'gallery-traveller20',
+    image: 'traveller20',
+    category: 'exterior',
+    badge: 'Exterior Fleet',
+    title: 'Force Traveller 20 Seater',
+    subtitle: 'Spacious 20-seat AC pushback cabin for large families (MH 12 ZE 2632)',
+    alt: 'Front angle of Swara white Force Traveller 20 Seater MH 12 ZE 2632',
+  },
+  {
+    id: 'gallery-group-bus-side',
+    image: 'group-bus-side',
+    category: 'exterior',
+    badge: 'Exterior Fleet',
+    title: '32 & 40-Seater Tourist Buses',
+    subtitle: 'Full-length coaches for corporate offsites, picnics & weddings',
+    alt: 'Swara 32 and 40-seater tourist buses lined up beside palms',
+  },
+  {
+    id: 'gallery-group-bus-front',
+    image: 'group-bus-front',
+    category: 'exterior',
+    badge: 'Exterior Fleet',
+    title: '45 & 49-Seater Luxury Coaches',
+    subtitle: 'All-India multi-state fleet built for long highway circuits',
+    alt: 'Front line-up of Swara 45 and 49-seater luxury highway coaches',
+  },
 ]
 
 export function enquiryFor(service) {

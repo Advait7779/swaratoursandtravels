@@ -4,6 +4,8 @@ import { FaqSection, PageIntro, Photo, PhotoLightbox, SectionHeading, WhatsAppIc
 import {
   contactPerson,
   phone,
+  secondaryPhone,
+  secondaryTelephone,
   serviceRegion,
   services,
   telephone,
@@ -22,6 +24,8 @@ const quickEnquiries = [
   'Girnar Gujarat Darshan',
   'Tirupati Balaji Darshan',
   'Kerala & Munnar',
+  'Goa Trip',
+  'Konkan Coastal Trip',
   'Corporate booking',
   'Group booking',
   'Tour booking',
@@ -422,7 +426,10 @@ function ContactForm() {
               {copied ? 'Copied' : 'Copy message'}
             </button>
             <a className="text-link" href={telephone}>
-              <Phone size={15} aria-hidden="true" /> Call {contactPerson}
+              <Phone size={15} aria-hidden="true" /> {phone}
+            </a>
+            <a className="text-link" href={secondaryTelephone}>
+              <Phone size={15} aria-hidden="true" /> {secondaryPhone}
             </a>
           </div>
         </div>
@@ -450,6 +457,9 @@ export default function Contact() {
               <h2>{contactPerson}</h2>
               <a className="contact-phone" href={telephone}>
                 <Phone size={18} aria-hidden="true" /> {phone}
+              </a>
+              <a className="contact-phone contact-phone-secondary" href={secondaryTelephone}>
+                <Phone size={18} aria-hidden="true" /> {secondaryPhone}
               </a>
               <a
                 className="text-link"

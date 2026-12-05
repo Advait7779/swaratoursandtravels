@@ -12,7 +12,7 @@ import {
   Star,
   X,
 } from 'lucide-react'
-import { enquiryFor, faqs, imagePath, phone, reviews, telephone, whatsappFor } from '../data'
+import { enquiryFor, faqs, imagePath, phone, reviews, secondaryPhone, secondaryTelephone, telephone, whatsappFor } from '../data'
 
 export function WhatsAppIcon({ size = 18 }) {
   return (
@@ -345,6 +345,9 @@ export function QuotePanel({
           </a>
           <a className="button quote-call" href={telephone}>
             <Phone size={17} aria-hidden="true" /> Call {phone}
+          </a>
+          <a className="button quote-call" href={secondaryTelephone}>
+            <Phone size={17} aria-hidden="true" /> Call {secondaryPhone}
           </a>
         </div>
       </div>

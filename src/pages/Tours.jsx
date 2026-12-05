@@ -36,8 +36,8 @@ export default function Tours() {
       <div className="shell inner-page">
         <PageIntro title="Find your next trip.">
           Explore 12 Jyotirlinga, Sade Teen Shaktipeeth, Rajasthan Tour, Lonavala, Mumbai Darshan, Ashtavinayak,
-          Tuljapur, Tirupati Balaji, Ujjain MP Darshan, Girnar Gujarat, Kerala Munnar, Goa &amp; Konkan, and Raigad
-          Fort—with All-India pickup &amp; drop and all types of bookings accepted.
+          Tuljapur, Tirupati Balaji, Ujjain MP Darshan, Girnar Gujarat, Kerala Munnar, Goa Trip, Konkan Coast, and
+          Raigad Fort—with All-India pickup &amp; drop and all types of bookings accepted.
         </PageIntro>
 
         <section aria-label="Tour options">
