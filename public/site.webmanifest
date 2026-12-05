@@ -1,0 +1,21 @@
+{
+  "name": "Swara Tours & Travels",
+  "short_name": "Swara Tours",
+  "description": "Pune (MH 12) Tempo Traveller, Force Urbania, 13–49 seater luxury buses, Innova Crysta & Kia Carens with All-India pickup & drop.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f7f3",
+  "theme_color": "#f8f7f3",
+  "icons": [
+    {
+      "src": "/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

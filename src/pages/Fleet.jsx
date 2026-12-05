@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Briefcase, Check, Eye, Info, Phone, Snowflake, Users, ZoomIn } from 'lucide-react'
 import { PageIntro, Photo, PhotoLightbox, QuotePanel, SectionHeading, WhatsAppIcon } from '../components/Shared'
 import {
@@ -14,11 +14,8 @@ import {
   whatsappFor,
 } from '../data'
 
-const initialVehicleId = new URLSearchParams(window.location.search).get('vehicle')
-
 export default function Fleet() {
-  const startIndex = fleet.findIndex((item) => item.id === initialVehicleId)
-  const [activeIndex, setActiveIndex] = useState(startIndex >= 0 ? startIndex : 0)
+  const [activeIndex, setActiveIndex] = useState(0)
   const [previewOpen, setPreviewOpen] = useState(false)
   const [galleryFilter, setGalleryFilter] = useState('all')
   const [galleryOpen, setGalleryOpen] = useState(false)
@@ -26,6 +23,13 @@ export default function Fleet() {
   const previewBtnRef = useRef(null)
   const galleryOpenerRef = useRef(null)
   const active = fleet[activeIndex]
+
+  useEffect(() => {
+    const initialVehicleId = new URLSearchParams(window.location.search).get('vehicle')
+    if (!initialVehicleId) return
+    const idx = fleet.findIndex((item) => item.id === initialVehicleId)
+    if (idx >= 0) setActiveIndex(idx)
+  }, [])
 
   const filteredGallery =
     galleryFilter === 'all' ? fleetGallery : fleetGallery.filter((item) => item.category === galleryFilter)

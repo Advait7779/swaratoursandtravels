@@ -186,7 +186,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Swara Tours &amp; Travels</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} Swara Tours &amp; Travels</p>
           <div className="footer-links">
             <a href="/about/">About us</a>
             <a href="/tours/#photo-credits">Destination photo credits</a>

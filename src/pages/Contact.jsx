@@ -47,6 +47,12 @@ function ThemedSelect({ name, label, options, defaultValue = '', placeholder = '
   const [invalid, setInvalid] = useState(false)
   const [activeIndex, setActiveIndex] = useState(() => Math.max(0, options.indexOf(defaultValue)))
 
+  useEffect(() => {
+    if (!defaultValue) return
+    setValue(defaultValue)
+    setActiveIndex(Math.max(0, options.indexOf(defaultValue)))
+  }, [defaultValue, options])
+
   const containerRef = useRef(null)
   const triggerRef = useRef(null)
   const listRef = useRef(null)
@@ -248,12 +254,20 @@ function getTodayInIndia() {
 }
 
 function ContactForm() {
-  const selectedTrip = new URLSearchParams(window.location.search).get('trip')
-  const today = getTodayInIndia()
+  const [selectedTrip, setSelectedTrip] = useState('')
+  const [today, setToday] = useState('')
   const [travelDate, setTravelDate] = useState('')
   const [returnDate, setReturnDate] = useState('')
   const [preparedEnquiry, setPreparedEnquiry] = useState(null)
   const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    const trip = new URLSearchParams(window.location.search).get('trip')
+    if (trip && services.includes(trip)) {
+      setSelectedTrip(trip)
+    }
+    setToday(getTodayInIndia())
+  }, [])
 
   function sendEnquiry(event) {
     event.preventDefault()

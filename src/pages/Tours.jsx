@@ -3,16 +3,22 @@ import { ArrowUpRight, Building2, Check, Compass, Hotel, ZoomIn } from 'lucide-r
 import { FaqSection, PageIntro, Photo, PhotoCredits, PhotoLightbox, QuotePanel, SectionHeading, TourCard } from '../components/Shared'
 import { customExtras, enquiryFor, photoCredits, tourCategories, tours } from '../data'
 
-const initialFilter = new URLSearchParams(window.location.search).get('type')
-
 export default function Tours() {
-  const [filter, setFilter] = useState(tourCategories.some(({ id }) => id === initialFilter) ? initialFilter : 'all')
+  const [filter, setFilter] = useState('all')
   const [brochureOpen, setBrochureOpen] = useState(false)
-  const [creditsOpen, setCreditsOpen] = useState(() => window.location.hash === '#photo-credits')
+  const [creditsOpen, setCreditsOpen] = useState(false)
   const brochureBtnRef = useRef(null)
   const shownTours = filter === 'all' ? tours : tours.filter(({ id }) => id === filter)
 
   useEffect(() => {
+    const initialFilter = new URLSearchParams(window.location.search).get('type')
+    if (tourCategories.some(({ id }) => id === initialFilter)) {
+      setFilter(initialFilter)
+    }
+    if (window.location.hash === '#photo-credits') {
+      setCreditsOpen(true)
+    }
+
     function handleHashChange() {
       if (window.location.hash === '#photo-credits') {
         setCreditsOpen(true)

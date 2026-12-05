@@ -1,28 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>/images/traveller-road.webp</image:loc>
+      <image:title>Swara Tours and Travels Pune Force Tempo Traveller</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/traveller-side.webp</image:loc>
+      <image:title>Force Tempo Traveller 13, 17 and 20 Seater Fleet</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>/images/swara-brochure.webp</image:loc>
+      <image:title>Swara Tours and Travels Tour Brochure</image:title>
+    </image:image>
   </url>
   <url>
     <loc>/tours/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>/images/lonavala.webp</image:loc><image:title>Lonavala Khandala Mahabaleshwar Tour</image:title></image:image>
+    <image:image><image:loc>/images/munnar.webp</image:loc><image:title>Kerala and Munnar Tour</image:title></image:image>
+    <image:image><image:loc>/images/mumbai.webp</image:loc><image:title>Mumbai Darshan Tour</image:title></image:image>
+    <image:image><image:loc>/images/ashtavinayak.webp</image:loc><image:title>Ashtavinayak Darshan Yatra</image:title></image:image>
+    <image:image><image:loc>/images/jyotirling12.webp</image:loc><image:title>12 Jyotirlinga All-India Tour</image:title></image:image>
+    <image:image><image:loc>/images/shaktipeeth.webp</image:loc><image:title>Sade Teen Shaktipeeth Yatra</image:title></image:image>
+    <image:image><image:loc>/images/rajasthan.webp</image:loc><image:title>Rajasthan Heritage Tour</image:title></image:image>
+    <image:image><image:loc>/images/tirupati.webp</image:loc><image:title>Tirupati Balaji Darshan Tour</image:title></image:image>
+    <image:image><image:loc>/images/ujjain.webp</image:loc><image:title>Ujjain MP Mahakaleshwar Darshan</image:title></image:image>
+    <image:image><image:loc>/images/girnar.webp</image:loc><image:title>Girnar Gujarat Darshan Tour</image:title></image:image>
+    <image:image><image:loc>/images/tuljapur.webp</image:loc><image:title>Tuljapur Dev Darshan Trip</image:title></image:image>
+    <image:image><image:loc>/images/goa.webp</image:loc><image:title>Goa Trip Beaches and Forts</image:title></image:image>
+    <image:image><image:loc>/images/konkan.webp</image:loc><image:title>Konkan Coastal Trip Ganpatipule and Tarkarli</image:title></image:image>
+    <image:image><image:loc>/images/raigad.webp</image:loc><image:title>Raigad Fort and Sahyadri Gad Kille</image:title></image:image>
   </url>
   <url>
     <loc>/fleet/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>/images/crysta.webp</image:loc><image:title>Toyota Innova Crysta 6+1 and 7 Seater</image:title></image:image>
+    <image:image><image:loc>/images/carens.webp</image:loc><image:title>Kia Carens 6 and 7 Seater</image:title></image:image>
+    <image:image><image:loc>/images/urbania-night.webp</image:loc><image:title>Force Urbania Luxury Van</image:title></image:image>
+    <image:image><image:loc>/images/urbania-interior.webp</image:loc><image:title>Force Urbania 2+1 Quilted Recliner Cabin</image:title></image:image>
+    <image:image><image:loc>/images/traveller20.webp</image:loc><image:title>Force Traveller 20 Seater</image:title></image:image>
+    <image:image><image:loc>/images/traveller-hero.webp</image:loc><image:title>Force Traveller 17 Seater</image:title></image:image>
+    <image:image><image:loc>/images/group-bus-side.webp</image:loc><image:title>32 and 40 Seater Tourist Buses</image:title></image:image>
+    <image:image><image:loc>/images/group-bus-front.webp</image:loc><image:title>45 and 49 Seater Luxury Coaches</image:title></image:image>
+    <image:image><image:loc>/images/coach-vip-interior.webp</image:loc><image:title>VIP Luxury Coach Interior Seats</image:title></image:image>
+    <image:image><image:loc>/images/cabin.webp</image:loc><image:title>Tempo Traveller 2+1 Pushback Cabin</image:title></image:image>
+    <image:image><image:loc>/images/cabin-blue.webp</image:loc><image:title>Evening Ambient Lighting Tempo Traveller Interior</image:title></image:image>
+    <image:image><image:loc>/images/coach-blue-seats.webp</image:loc><image:title>AC Tourist Coach Recliner Seats</image:title></image:image>
   </url>
   <url>
     <loc>/about/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>/images/group-bus-side.webp</image:loc>
+      <image:title>Swara Tours and Travels Pune Fleet</image:title>
+    </image:image>
   </url>
   <url>
     <loc>/contact/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>/images/swara-brochure.webp</image:loc>
+      <image:title>Swara Tours and Travels Booking Brochure</image:title>
+    </image:image>
   </url>
 </urlset>
