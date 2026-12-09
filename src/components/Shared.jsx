@@ -197,27 +197,56 @@ export function PhotoLightbox({ items, activeIndex, open, onClose, onTurn, opene
   )
 }
 
+function getInitials(name = '') {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('')
+}
+
 function ReviewCard({ review }) {
-  const { trip, quote, author, rating } = review
+  const { trip, quote, author, rating = 5 } = review
+  const initials = getInitials(author)
 
   return (
     <li className="review-card">
-      {rating ? (
+      <div className="review-card-top">
         <div className="review-rating" role="img" aria-label={rating + ' out of 5 stars'}>
-          {Array.from({ length: rating }, (_, index) => (
-            <Star key={index} size={16} fill="currentColor" aria-hidden="true" />
-          ))}
+          {Array.from({ length: 5 }, (_, index) => {
+            if (rating >= index + 1) {
+              return <Star key={index} size={14} fill="currentColor" aria-hidden="true" />
+            }
+            if (rating >= index + 0.5) {
+              return (
+                <span key={index} className="review-star-half" aria-hidden="true">
+                  <Star size={14} className="review-star-empty" fill="currentColor" />
+                  <span className="review-star-fill">
+                    <Star size={14} fill="currentColor" />
+                  </span>
+                </span>
+              )
+            }
+            return <Star key={index} size={14} className="review-star-empty" fill="currentColor" aria-hidden="true" />
+          })}
         </div>
-      ) : (
-        <Quote className="review-quote-icon" size={24} aria-hidden="true" />
-      )}
+        <Quote className="review-quote-icon" size={18} aria-hidden="true" />
+      </div>
       <figure>
         <blockquote>
-          <p>{quote}</p>
+          <p>“{quote}”</p>
         </blockquote>
-        <figcaption>
-          {author && <strong>{author}</strong>}
-          <span>{trip}</span>
+        <figcaption className="review-author">
+          {initials && (
+            <span className="review-avatar" aria-hidden="true">
+              {initials}
+            </span>
+          )}
+          <div className="review-meta">
+            {author && <strong>{author}</strong>}
+            <span>{trip}</span>
+          </div>
         </figcaption>
       </figure>
     </li>
@@ -226,89 +255,146 @@ function ReviewCard({ review }) {
 
 export function Reviews() {
   const publishedReviews = reviews.filter(({ quote }) => Boolean(quote))
-  const trackRef = useRef(null)
-  const [edges, setEdges] = useState({ start: true, end: false })
-
-  const updateEdges = useCallback(() => {
-    const track = trackRef.current
-    if (!track) return
-    const start = track.scrollLeft < 2
-    const end = track.scrollWidth - track.clientWidth - track.scrollLeft < 2
-    setEdges((previous) => (previous.start === start && previous.end === end ? previous : { start, end }))
-  }, [])
+  const [visibleCount, setVisibleCount] = useState(3)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const touchStartX = useRef(null)
 
   useEffect(() => {
-    if (!publishedReviews.length || !trackRef.current) return undefined
-    const observer = new ResizeObserver(updateEdges)
-    observer.observe(trackRef.current)
-    updateEdges()
-    return () => observer.disconnect()
-  }, [publishedReviews.length, updateEdges])
+    function syncVisible() {
+      const w = window.innerWidth
+      const next = w <= 639 ? 1 : w <= 1040 ? 2 : 3
+      setVisibleCount((prev) => {
+        if (prev !== next) {
+          setActiveIndex((idx) => Math.min(idx, Math.max(0, publishedReviews.length - next)))
+        }
+        return next
+      })
+    }
+    syncVisible()
+    window.addEventListener('resize', syncVisible)
+    return () => window.removeEventListener('resize', syncVisible)
+  }, [publishedReviews.length])
+
+  const maxIndex = Math.max(0, publishedReviews.length - visibleCount)
+
+  const step = useCallback(
+    (direction) => {
+      if (maxIndex <= 0) return
+      setActiveIndex((current) => {
+        if (direction > 0) return current >= maxIndex ? 0 : current + 1
+        return current <= 0 ? maxIndex : current - 1
+      })
+    },
+    [maxIndex],
+  )
+
+  useEffect(() => {
+    if (paused || maxIndex <= 0) return undefined
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined
+    const timer = window.setInterval(() => {
+      step(1)
+    }, 4200)
+    return () => window.clearInterval(timer)
+  }, [paused, maxIndex, step])
 
   if (!publishedReviews.length) return null
-
-  function move(direction) {
-    const track = trackRef.current
-    if (!track) return
-    const [first, next] = track.children
-    if (!first || !next) return
-    const step = next.offsetLeft - first.offsetLeft
-    if (step <= 0) return
-    const current = Math.round(track.scrollLeft / step)
-    track.scrollTo({ left: (current + direction) * step })
-  }
 
   function handleKeyDown(event) {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
     event.preventDefault()
-    move(event.key === 'ArrowLeft' ? -1 : 1)
+    step(event.key === 'ArrowLeft' ? -1 : 1)
   }
+
+  function handleTouchStart(event) {
+    touchStartX.current = event.changedTouches?.[0]?.clientX ?? null
+  }
+
+  function handleTouchEnd(event) {
+    if (touchStartX.current === null) return
+    const endX = event.changedTouches?.[0]?.clientX ?? touchStartX.current
+    const delta = endX - touchStartX.current
+    touchStartX.current = null
+    if (Math.abs(delta) > 40) {
+      step(delta < 0 ? 1 : -1)
+    }
+  }
+
+  const totalDots = maxIndex + 1
 
   return (
     <section className="section reviews-section" aria-labelledby="reviews-title">
       <div className="shell">
         <div className="reviews-heading">
-          <h2 id="reviews-title">Customer reviews</h2>
+          <div className="eyebrow section-eyebrow">Customer reviews</div>
+          <h2 id="reviews-title">What our travellers say</h2>
+          <p className="reviews-subtitle">
+            Feedback from family yatras, Goa &amp; Konkan road trips, and corporate group bookings across Pune.
+          </p>
         </div>
-        <div className="reviews-carousel">
+        <div
+          className="reviews-carousel"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setPaused(false)
+            }
+          }}
+        >
           <button
             type="button"
             className="review-arrow"
-            aria-label="Previous reviews"
+            aria-label="Previous review"
             aria-controls="review-track"
-            aria-disabled={edges.start}
-            onClick={() => {
-              if (!edges.start) move(-1)
-            }}
+            onClick={() => step(-1)}
           >
-            <ChevronLeft size={21} aria-hidden="true" />
+            <ChevronLeft size={20} aria-hidden="true" />
           </button>
-          <ul
-            id="review-track"
-            className="review-track"
-            ref={trackRef}
+          <div
+            className="review-viewport"
             tabIndex={0}
-            aria-label="Review cards"
-            onScroll={updateEdges}
+            role="region"
+            aria-label="Customer reviews slider"
             onKeyDown={handleKeyDown}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
           >
-            {publishedReviews.map((review, index) => (
-              <ReviewCard key={index} review={review} />
-            ))}
-          </ul>
+            <ul
+              id="review-track"
+              className="review-track"
+              style={{ '--offset': activeIndex }}
+            >
+              {publishedReviews.map((review, index) => (
+                <ReviewCard key={review.author + '-' + index} review={review} />
+              ))}
+            </ul>
+          </div>
           <button
             type="button"
             className="review-arrow"
-            aria-label="Next reviews"
+            aria-label="Next review"
             aria-controls="review-track"
-            aria-disabled={edges.end}
-            onClick={() => {
-              if (!edges.end) move(1)
-            }}
+            onClick={() => step(1)}
           >
-            <ChevronRight size={21} aria-hidden="true" />
+            <ChevronRight size={20} aria-hidden="true" />
           </button>
         </div>
+        {totalDots > 1 && (
+          <div className="review-dots" role="tablist" aria-label="Review slide pagination">
+            {Array.from({ length: totalDots }, (_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                className="review-dot"
+                aria-label={'Show review slide ' + (idx + 1)}
+                aria-current={idx === activeIndex ? 'true' : undefined}
+                onClick={() => setActiveIndex(idx)}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )

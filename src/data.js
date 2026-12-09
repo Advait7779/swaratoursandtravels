@@ -391,7 +391,78 @@ export const aboutValues = [
   },
 ]
 
-export const reviews = []
+export const reviews = [
+  {
+    author: 'Sandeep Deshmukh',
+    trip: 'Ashtavinayak · 17-Seater',
+    rating: 5,
+    quote:
+      'Booked their 17-seater from Kothrud for our family Ashtavinayak trip. Pickup was sharp at 5 AM, seats were clean, and the driver patiently waited for elders at every temple.',
+  },
+  {
+    author: 'Priya Kulkarni',
+    trip: 'Goa Trip · Innova Crysta',
+    rating: 4.5,
+    quote:
+      'We took the Innova Crysta to South Goa with family. Ashish sir explained the toll and permit charges upfront, so there was no argument or surprise cost at the end.',
+  },
+  {
+    author: 'Rohan Patil',
+    trip: 'Lonavala · 32-Seater Bus',
+    rating: 4,
+    quote:
+      'Arranged two 32-seater buses for our Hinjewadi team outing. Both coaches reached 15 minutes early and the AC cooling stayed solid even in afternoon traffic.',
+  },
+  {
+    author: 'Sneha Joshi',
+    trip: 'Konkan Coast · Force Urbania',
+    rating: 5,
+    quote:
+      'First time travelling in their Force Urbania for Ganpatipule and Tarkarli. Legroom and pushback seats made a huge difference for my parents on the ghats.',
+  },
+  {
+    author: 'Amol Shinde',
+    trip: 'Ujjain MP · Group Tour',
+    rating: 4.5,
+    quote:
+      'Did Ujjain and Omkareshwar with 19 relatives from Pimpri. Having a steady driver who already knew local parking near Mahakal temple saved us hours.',
+  },
+  {
+    author: 'Neha Bhosale',
+    trip: 'Mumbai Drop · Kia Carens',
+    rating: 4,
+    quote:
+      'Needed a 3:30 AM airport drop from Baner with heavy bags. Car came spotless, smooth expressway driving, and we reached Terminal 2 well before check-in.',
+  },
+  {
+    author: 'Prashant Chavan',
+    trip: 'Shaktipeeth · 20-Seater',
+    rating: 4.5,
+    quote:
+      'Took the 20-seater bus for Kolhapur, Tuljapur, and Mahur darshan. Recliner seats were comfortable on long highways and halts were totally flexible.',
+  },
+  {
+    author: 'Kavita Gokhale',
+    trip: 'Mahabaleshwar · Family Tour',
+    rating: 4,
+    quote:
+      'Called Friday night for an urgent Saturday morning Mahabaleshwar trip. Still got a clean Crysta and a calm driver who did not rush through ghat turns.',
+  },
+  {
+    author: 'Vikramaditya More',
+    trip: 'Pune Wedding · 45-Seater Coach',
+    rating: 4.5,
+    quote:
+      'Booked their 45-seater luxury coach for wedding guest pickups across Pune station and Wakad. Coordination stayed hassle-free right over WhatsApp and calls.',
+  },
+  {
+    author: 'Manisha Pawar',
+    trip: 'Raigad Fort · Group Outing',
+    rating: 4,
+    quote:
+      'Our trekking group hired a 17-seater for Raigad Fort. Neat curtains, good music system, bags adjusted easily, and zero fuss on return timing.',
+  },
+]
 
 export const fleet = [
   {
