@@ -187,6 +187,12 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <p suppressHydrationWarning>© {new Date().getFullYear()} Swara Tours &amp; Travels</p>
+          <p className="footer-credit">
+            Website Designed &amp; Developed by{' '}
+            <a href="https://advaitdigital.co.in/" target="_blank" rel="noopener noreferrer">
+              Advait Digital
+            </a>
+          </p>
           <div className="footer-links">
             <a href="/about/">About us</a>
             <a href="/tours/#photo-credits">Destination photo credits</a>
